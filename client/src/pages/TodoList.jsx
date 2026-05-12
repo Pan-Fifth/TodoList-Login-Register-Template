@@ -41,7 +41,7 @@ export default function TodoPage() {
     resetEdit();
   };
 
-
+  console.log('cookie', document.cookie)
 
   return (
     <div className="min-h-screen bg-linear-to-br from-green-100 via-sky-100 to-yellow-100 px-4 py-10">

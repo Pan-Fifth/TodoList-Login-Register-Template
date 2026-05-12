@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { loginApi, registerApi } from "../apis/authApi";
+import { loginApi, logoutApi, registerApi } from "../apis/authApi";
 import { toast } from "react-toastify";
 
 const useUserStore = create(
@@ -10,7 +10,7 @@ const useUserStore = create(
     loading: false,
 
     hdlLogin: async (email, password) => {
-      set({ loading: true, error: null });
+      set({ loading: true });
       try {
         const data = await loginApi(email, password);
         set({ user: data.user, token: data.token, loading: false });
@@ -33,6 +33,7 @@ const useUserStore = create(
         toast.success("Registration successful");
         return true
       } catch (error) {
+        console.log("first")
         const message = error.response?.data?.message || 'Something went wrong';
         set({ loading: false });
         toast.error(message);
@@ -40,8 +41,10 @@ const useUserStore = create(
       }
     },
 
-    hdlLogout: () => {
+    hdlLogout: async () => {
       set({ user: null, token: null });
+      const res = await logoutApi()
+      console.log("logout", res)
       toast.info("Logged out");
     },
   }),
